@@ -1,0 +1,305 @@
+const express = require("express");
+const router = express.Router();
+const QRCode = require("qrcode");
+const crypto = require("crypto");
+const db = require("../config/db");
+
+const CSE_LATITUDE = 18.880502;
+const CSE_LONGITUDE = 77.923991;
+const GEOFENCE_RADIUS = 200;
+const QR_SECRET = process.env.QR_ATTENDANCE_SECRET;
+
+// Get current Indian date and time
+function getIndiaNow() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const values = {};
+    parts.forEach(p => {
+        values[p.type] = p.value;
+    });
+
+    return {
+        date: `${values.year}-${values.month}-${values.day}`,
+        minutes: Number(values.hour) * 60 + Number(values.minute)
+    };
+}
+
+// Determine active shift
+function getActiveShift() {
+    const now = getIndiaNow();
+    const time = now.minutes;
+
+    if (time >= 540 && time < 1020) {
+        return {
+            type: "Day",
+            date: now.date,
+            start: "09:00 AM",
+            end: "05:00 PM"
+        };
+    }
+
+    if (time >= 1260 || time < 300) {
+        const nightDate = time < 300
+            ? new Date(new Date(`${now.date}T00:00:00+05:30`).getTime() - 86400000)
+                .toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })
+            : now.date;
+
+        return {
+            type: "Night",
+            date: nightDate,
+            start: "09:00 PM",
+            end: "05:00 AM"
+        };
+    }
+
+    return null;
+}
+
+// Create secure shift token
+function generateShiftToken(date, shift) {
+    return crypto
+        .createHmac("sha256", QR_SECRET)
+        .update(`OfficeIQ-${date}-${shift}`)
+        .digest("hex");
+}
+
+// GPS distance calculation
+function calculateDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const rad = degrees => degrees * Math.PI / 180;
+
+    const dLat = rad(lat2 - lat1);
+    const dLon = rad(lon2 - lon1);
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(rad(lat1)) *
+        Math.cos(rad(lat2)) *
+        Math.sin(dLon / 2) ** 2;
+
+    return R * 2 * Math.atan2(
+        Math.sqrt(a),
+        Math.sqrt(1 - a)
+    );
+}
+
+// ADMIN: Get automatically generated active shift QR
+router.get("/code", async (req, res) => {
+    try {
+        if (req.user.role !== "Admin") {
+            return res.status(403).json({
+                error: "Only Admin can display the QR code"
+            });
+        }
+
+        if (!QR_SECRET) {
+            return res.status(500).json({
+                error: "QR secret is not configured"
+            });
+        }
+
+        const shift = getActiveShift();
+
+        if (!shift) {
+            return res.status(400).json({
+                error: "No active shift currently"
+            });
+        }
+
+        const token = generateShiftToken(
+            shift.date,
+            shift.type
+        );
+
+        const qrData = JSON.stringify({
+            date: shift.date,
+            shift: shift.type,
+            token
+        });
+
+        const qrImage = await QRCode.toDataURL(qrData);
+
+        res.json({
+            message: "Shift QR generated successfully",
+            shift: shift.type,
+            date: shift.date,
+            qrImage,
+            startTime: shift.start,
+            endTime: shift.end
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: "QR generation failed"
+        });
+    }
+});
+
+// EMPLOYEE: Scan QR and mark attendance
+router.post("/scan", (req, res) => {
+    const employeeId = req.user.employee_id;
+    const { qrData, latitude, longitude } = req.body;
+
+    if (!QR_SECRET) {
+        return res.status(500).json({
+            error: "QR secret is not configured"
+        });
+    }
+
+    if (
+        typeof latitude !== "number" ||
+        typeof longitude !== "number" ||
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 || latitude > 90 ||
+        longitude < -180 || longitude > 180
+    ) {
+        return res.status(400).json({
+            error: "Valid GPS coordinates are required"
+        });
+    }
+
+    let scannedQR;
+
+    try {
+        scannedQR = JSON.parse(qrData);
+    } catch {
+        return res.status(400).json({
+            error: "Invalid QR code"
+        });
+    }
+
+    const activeShift = getActiveShift();
+
+    if (!activeShift) {
+        return res.status(403).json({
+            error: "Attendance is currently closed"
+        });
+    }
+
+    if (
+        scannedQR.date !== activeShift.date ||
+        scannedQR.shift !== activeShift.type ||
+        typeof scannedQR.token !== "string"
+    ) {
+        return res.status(403).json({
+            error: "QR code expired or belongs to another shift"
+        });
+    }
+
+    const expectedToken = generateShiftToken(
+        activeShift.date,
+        activeShift.type
+    );
+
+    const received = Buffer.from(scannedQR.token, "hex");
+    const expected = Buffer.from(expectedToken, "hex");
+
+    if (
+        received.length !== expected.length ||
+        !crypto.timingSafeEqual(received, expected)
+    ) {
+        return res.status(403).json({
+            error: "Invalid QR security token"
+        });
+    }
+
+    const distance = calculateDistance(
+        CSE_LATITUDE,
+        CSE_LONGITUDE,
+        latitude,
+        longitude
+    );
+
+    if (distance > GEOFENCE_RADIUS) {
+        return res.status(403).json({
+            error: "You must be within 200 metres of CSE Block",
+            distance: Math.round(distance)
+        });
+    }
+
+    db.query(
+        "SELECT employee_id FROM employees WHERE employee_id = ?",
+        [employeeId],
+        (err, employees) => {
+            if (err) {
+                return res.status(500).json({
+                    error: "Database error"
+                });
+            }
+
+            if (!employees.length) {
+                return res.status(404).json({
+                    error: "Employee not found"
+                });
+            }
+
+            db.query(
+                `SELECT id FROM attendance
+                 WHERE employee_id = ?
+                 AND attendance_date = ?
+                 AND shift_type = ?`,
+                [
+                    employeeId,
+                    activeShift.date,
+                    activeShift.type
+                ],
+                (err, records) => {
+                    if (err) {
+                        return res.status(500).json({
+                            error: "Database error"
+                        });
+                    }
+
+                    if (records.length) {
+                        return res.status(409).json({
+                            error: "Attendance already marked for this shift"
+                        });
+                    }
+
+                    db.query(
+                        `INSERT INTO attendance
+                         (employee_id, attendance_date, check_in,
+                          latitude, longitude, status, shift_type)
+                         VALUES (?, ?, CURTIME(), ?, ?, 'Present', ?)`,
+                        [
+                            employeeId,
+                            activeShift.date,
+                            latitude,
+                            longitude,
+                            activeShift.type
+                        ],
+                        (err, result) => {
+                            if (err) {
+                                return res.status(500).json({
+                                    error: "Unable to save attendance"
+                                });
+                            }
+
+                            res.status(201).json({
+                                message: "QR attendance marked successfully!",
+                                shift: activeShift.type,
+                                date: activeShift.date,
+                                distance: Math.round(distance),
+                                id: result.insertId
+                            });
+                        }
+                    );
+                }
+            );
+        }
+    );
+});
+
+module.exports = router;

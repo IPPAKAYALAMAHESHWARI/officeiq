@@ -1,0 +1,264 @@
+/* ===== Recruitment Page ===== */
+
+.recruitment-page {
+    min-height: 100vh;
+    padding: 32px;
+    background: #f4f6fb;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Back Button ===== */
+
+.recruitment-page .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: 25px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recruitment-page .back-btn:hover {
+    background: #e9efff;
+    border-color: #647de8;
+    color: #4057c8;
+}
+
+/* ===== Page Heading ===== */
+
+.recruitment-page > h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.recruitment-page > p {
+    margin: 0 0 25px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* ===== Candidate Form ===== */
+
+.recruitment-form {
+    max-width: 100%;
+    margin-bottom: 35px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.recruitment-form h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 5px;
+    color: #1e293b;
+    font-size: 20px;
+}
+
+.recruitment-form input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.recruitment-form input:focus {
+    border-color: #526ce5;
+    box-shadow: 0 0 0 3px rgba(82, 108, 229, 0.12);
+}
+
+.recruitment-form input::placeholder {
+    color: #94a3b8;
+}
+
+/* ===== Add Candidate Button ===== */
+
+.recruitment-form button {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #405bd5;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recruitment-form button:hover {
+    background: #3048b5;
+    transform: translateY(-1px);
+}
+
+/* ===== Candidate Applications Heading ===== */
+
+.recruitment-page > h2 {
+    margin: 0 0 18px;
+    color: #1e293b;
+    font-size: 21px;
+}
+
+/* ===== Candidate List ===== */
+
+.candidate-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* ===== Candidate Card ===== */
+
+.candidate-card {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: 0.2s ease;
+}
+
+.candidate-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.candidate-card h3 {
+    margin: 0 0 16px;
+    color: #263b80;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.candidate-card p {
+    margin: 10px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.candidate-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ===== Application Status ===== */
+
+.candidate-card select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.candidate-card select:focus {
+    border-color: #526ce5;
+    box-shadow: 0 0 0 3px rgba(82, 108, 229, 0.12);
+}
+
+/* ===== Delete Button ===== */
+
+.candidate-card .delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding: 10px 15px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.candidate-card .delete-btn:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+/* ===== Empty State ===== */
+
+.candidate-list > p {
+    grid-column: 1 / -1;
+    padding: 30px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #64748b;
+    text-align: center;
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 768px) {
+    .recruitment-page {
+        padding: 20px;
+    }
+
+    .recruitment-form {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .recruitment-form h2,
+    .recruitment-form button {
+        grid-column: 1;
+    }
+
+    .candidate-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .recruitment-page {
+        padding: 14px;
+    }
+
+    .recruitment-page > h1 {
+        font-size: 23px;
+    }
+
+    .candidate-card {
+        padding: 17px;
+    }
+}

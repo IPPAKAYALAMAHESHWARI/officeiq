@@ -1,0 +1,196 @@
+const express = require("express");
+const router = express.Router();
+const db = require("../config/db");
+
+// Validate employee details
+function validateEmployee(name, email, department, designation) {
+    if (!name || !email || !department || !designation) {
+        return "All employee fields are required";
+    }
+
+    if (typeof name !== "string" || name.trim().length < 2) {
+        return "Employee name must contain at least 2 characters";
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return "Enter a valid email address";
+    }
+
+    if (typeof department !== "string" || !department.trim()) {
+        return "Department is required";
+    }
+
+    if (typeof designation !== "string" || !designation.trim()) {
+        return "Designation is required";
+    }
+
+    return null;
+}
+
+// Get all employees
+router.get("/", (req, res) => {
+    db.query(`
+        SELECT
+            e.*,
+            u.role
+        FROM employees e
+        INNER JOIN users u ON e.employee_id = u.employee_id
+        ORDER BY e.name ASC
+    `, (err, results) => {
+        if (err) {
+            return res.status(500).json({ error: "Unable to fetch employees" });
+        }
+        res.json(results);
+    });
+});
+
+// Add employee
+router.post("/", (req, res) => {
+    const {
+        employee_id,
+        name,
+        email,
+        department,
+        designation
+    } = req.body;
+
+    if (!employee_id || typeof employee_id !== "string" || !employee_id.trim()) {
+        return res.status(400).json({ error: "Valid employee ID is required" });
+    }
+
+    const validationError = validateEmployee(
+        name, email, department, designation
+    );
+
+    if (validationError) {
+        return res.status(400).json({ error: validationError });
+    }
+
+    // Check duplicate email or employee ID
+    db.query(
+        "SELECT employee_id FROM employees WHERE email = ? OR employee_id = ?",
+        [email.trim(), employee_id.trim()],
+        (err, results) => {
+            if (err) {
+                return res.status(500).json({ error: "Database error" });
+            }
+
+            if (results.length > 0) {
+                return res.status(409).json({
+                    error: "Employee ID or email already exists"
+                });
+            }
+
+            const sql = `
+                INSERT INTO employees
+                (employee_id, name, email, department, designation)
+                VALUES (?, ?, ?, ?, ?)
+            `;
+
+            db.query(sql, [
+                employee_id.trim(),
+                name.trim(),
+                email.trim().toLowerCase(),
+                department.trim(),
+                designation.trim()
+            ], (err, result) => {
+                if (err) {
+                    return res.status(500).json({ error: "Unable to add employee" });
+                }
+
+                res.status(201).json({
+                    message: "Employee added successfully!",
+                    id: result.insertId
+                });
+            });
+        }
+    );
+});
+
+// Update employee
+router.put("/:id", (req, res) => {
+    const { name, email, department, designation } = req.body;
+    const employeeId = req.params.id;
+
+    if (!employeeId || employeeId.length > 20) {
+        return res.status(400).json({ error: "Invalid employee ID" });
+    }
+
+    const validationError = validateEmployee(
+        name, email, department, designation
+    );
+
+    if (validationError) {
+        return res.status(400).json({ error: validationError });
+    }
+
+    // Check whether email belongs to another employee
+    db.query(
+        "SELECT employee_id FROM employees WHERE email = ? AND employee_id != ?",
+        [email.trim(), employeeId],
+        (err, results) => {
+            if (err) {
+                return res.status(500).json({ error: "Database error" });
+            }
+
+            if (results.length > 0) {
+                return res.status(409).json({
+                    error: "Email already belongs to another employee"
+                });
+            }
+
+            const sql = `
+                UPDATE employees
+                SET name=?, email=?, department=?, designation=?
+                WHERE employee_id=?
+            `;
+
+            db.query(sql, [
+                name.trim(),
+                email.trim().toLowerCase(),
+                department.trim(),
+                designation.trim(),
+                employeeId
+            ], (err, result) => {
+                if (err) {
+                    return res.status(500).json({ error: "Unable to update employee" });
+                }
+
+                if (result.affectedRows === 0) {
+                    return res.status(404).json({ error: "Employee not found" });
+                }
+
+                res.json({ message: "Employee updated successfully!" });
+            });
+        }
+    );
+});
+
+// Delete employee
+router.delete("/:id", (req, res) => {
+    const employeeId = req.params.id;
+
+    if (!employeeId || employeeId.length > 20) {
+        return res.status(400).json({ error: "Invalid employee ID" });
+    }
+
+    db.query(
+        "DELETE FROM employees WHERE employee_id=?",
+        [employeeId],
+        (err, result) => {
+            if (err) {
+                return res.status(500).json({
+                    error: "Unable to delete employee. Check whether related records exist."
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: "Employee not found" });
+            }
+
+            res.json({ message: "Employee deleted successfully!" });
+        }
+    );
+});
+
+module.exports = router;

@@ -1,0 +1,215 @@
+const express = require("express");
+const router = express.Router();
+const db = require("../config/db");
+
+// RGUKT Basar approximate campus centre
+const CAMPUS_LATITUDE = 18.8820;
+const CAMPUS_LONGITUDE = 77.9208;
+
+// Allowed attendance radius: 1000 metres
+const GEOFENCE_RADIUS = 1000;
+
+// Calculate distance between two GPS coordinates
+function calculateDistance(lat1, lon1, lat2, lon2) {
+    const earthRadius = 6371000;
+
+    const toRadians = (degrees) => degrees * Math.PI / 180;
+
+    const dLat = toRadians(lat2 - lat1);
+    const dLon = toRadians(lon2 - lon1);
+
+    const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRadians(lat1)) *
+        Math.cos(toRadians(lat2)) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    return earthRadius * c;
+}
+
+// Get today's attendance
+router.get("/", (req, res) => {
+    const role = req.user.role;
+    const employeeId = req.user.employee_id;
+
+    let sql = `
+        SELECT
+            employees.id,
+            employees.employee_id,
+            employees.name,
+            employees.department,
+            DATE_FORMAT(attendance.check_in, '%h:%i %p') AS checkIn,
+            DATE_FORMAT(attendance.check_out, '%h:%i %p') AS checkOut,
+            COALESCE(attendance.status, 'Absent') AS status
+        FROM employees
+        LEFT JOIN attendance
+        ON employees.employee_id = attendance.employee_id
+        AND attendance.attendance_date = CURDATE()
+    `;
+
+    let params = [];
+
+    if (role === "Employee") {
+        sql += " WHERE employees.employee_id = ?";
+        params.push(employeeId);
+    }
+
+    sql += " ORDER BY employees.id";
+
+    db.query(sql, params, (err, results) => {
+        if (err) {
+            return res.status(500).json({
+                error: "Unable to fetch attendance"
+            });
+        }
+
+        res.json(results);
+    });
+});
+
+// GPS and geofence-enabled employee check-in
+router.post("/", (req, res) => {
+    const employeeId = req.user.employee_id;
+    const { latitude, longitude } = req.body;
+
+    // Validate GPS coordinates
+    if (
+        typeof latitude !== "number" ||
+        typeof longitude !== "number" ||
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+    ) {
+        return res.status(400).json({
+            error: "Valid GPS coordinates are required"
+        });
+    }
+
+    // Calculate distance from RGUKT Basar campus centre
+    const distance = calculateDistance(
+        CAMPUS_LATITUDE,
+        CAMPUS_LONGITUDE,
+        latitude,
+        longitude
+    );
+
+    // Reject attendance outside 1000 metres
+    if (distance > GEOFENCE_RADIUS) {
+        return res.status(403).json({
+            error: "Attendance denied! You must be within the RGUKT Basar attendance zone.",
+            distance: Math.round(distance),
+            allowedRadius: GEOFENCE_RADIUS
+        });
+    }
+
+    // Verify employee
+    db.query(
+        "SELECT employee_id FROM employees WHERE employee_id = ?",
+        [employeeId],
+        (err, employees) => {
+            if (err) {
+                return res.status(500).json({
+                    error: "Database error"
+                });
+            }
+
+            if (employees.length === 0) {
+                return res.status(404).json({
+                    error: "Employee not found"
+                });
+            }
+
+            // Check duplicate attendance
+            db.query(
+                `SELECT id FROM attendance
+                 WHERE employee_id = ?
+                 AND attendance_date = CURDATE()`,
+                [employeeId],
+                (err, records) => {
+                    if (err) {
+                        return res.status(500).json({
+                            error: "Database error"
+                        });
+                    }
+
+                    if (records.length > 0) {
+                        return res.status(409).json({
+                            error: "Attendance already marked for today"
+                        });
+                    }
+
+                    // Save attendance and GPS coordinates
+                    db.query(
+                        `INSERT INTO attendance
+                         (employee_id, attendance_date, check_in,
+                          latitude, longitude, status)
+                         VALUES (?, CURDATE(), CURTIME(), ?, ?, 'Present')`,
+                        [employeeId, latitude, longitude],
+                        (err, result) => {
+                            if (err) {
+                                return res.status(500).json({
+                                    error: "Unable to mark attendance"
+                                });
+                            }
+
+                            res.status(201).json({
+                                message: "GPS attendance marked successfully!",
+                                distance: Math.round(distance),
+                                allowedRadius: GEOFENCE_RADIUS,
+                                latitude,
+                                longitude,
+                                id: result.insertId
+                            });
+                        }
+                    );
+                }
+            );
+        }
+    );
+});
+
+// Employee check-out
+router.put("/checkout/:employee_id", (req, res) => {
+    const employeeId = req.user.employee_id;
+    const requestedId = req.params.employee_id;
+
+    if (requestedId !== employeeId) {
+        return res.status(403).json({
+            error: "You can only check out your own attendance"
+        });
+    }
+
+    db.query(
+        `UPDATE attendance
+         SET check_out = CURTIME()
+         WHERE employee_id = ?
+         AND attendance_date = CURDATE()
+         AND check_out IS NULL`,
+        [employeeId],
+        (err, result) => {
+            if (err) {
+                return res.status(500).json({
+                    error: "Unable to record check-out"
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    error: "No active check-in found or check-out already recorded"
+                });
+            }
+
+            res.json({
+                message: "Check-out recorded successfully!"
+            });
+        }
+    );
+});
+
+module.exports = router;

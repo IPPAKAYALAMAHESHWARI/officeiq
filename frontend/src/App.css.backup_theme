@@ -1,0 +1,2029 @@
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #ffffff;
+}
+
+/* LEFT SECTION */
+
+.login-left {
+  background: linear-gradient(145deg, #101b3c, #172b55);
+  color: #ffffff;
+  padding: 45px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #4361ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-highlight {
+  color: #77a5ff;
+}
+
+.welcome-content {
+  max-width: 540px;
+  margin: 55px 0;
+}
+
+.welcome-tag {
+  display: inline-block;
+  color: #91b5ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.welcome-content h1 {
+  font-size: clamp(36px, 4vw, 53px);
+  line-height: 1.18;
+  letter-spacing: -1.8px;
+  margin-bottom: 22px;
+}
+
+.welcome-content h1 span {
+  color: #79a7ff;
+}
+
+.welcome-content > p {
+  color: #bdc9df;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin-bottom: 42px;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.feature-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #91b5ff;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.feature-item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.feature-item p {
+  color: #aebbd2;
+  font-size: 13px;
+}
+
+.left-footer {
+  color: #8998b3;
+  font-size: 12px;
+}
+
+/* RIGHT SECTION */
+
+.login-right {
+  background: #f7f9fd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 8%;
+  position: relative;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 43px;
+  border-radius: 18px;
+  box-shadow: 0 12px 45px rgba(31, 52, 95, 0.08);
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.login-heading {
+  margin-bottom: 32px;
+}
+
+.small-label {
+  color: #4361ee;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+}
+
+.login-heading h2 {
+  color: #182542;
+  font-size: 27px;
+  margin: 12px 0;
+  letter-spacing: -0.7px;
+}
+
+.login-heading p {
+  color: #7d879b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* FORM */
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  color: #263451;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+
+.input-wrapper {
+  height: 53px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #dfe5ef;
+  border-radius: 9px;
+  padding: 0 14px;
+  color: #8793a9;
+  margin-bottom: 23px;
+  transition: 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.09);
+}
+
+.input-wrapper input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263451;
+  font-size: 14px;
+}
+
+.input-wrapper input::placeholder {
+  color: #a5adbd;
+}
+
+.password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forgot-button {
+  border: none;
+  background: transparent;
+  color: #4361ee;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.eye-button {
+  border: none;
+  background: transparent;
+  color: #8793a9;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.login-button {
+  height: 53px;
+  background: linear-gradient(100deg, #4361ee, #3153d9);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  margin-top: 7px;
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background: linear-gradient(100deg, #3153d9, #2445c5);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(67, 97, 238, 0.2);
+}
+
+.security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8994a8;
+  font-size: 11px;
+  margin-top: 28px;
+}
+
+.security-note svg {
+  color: #28a879;
+}
+
+.right-footer {
+  position: absolute;
+  bottom: 25px;
+  color: #929caf;
+  font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-left {
+    display: none;
+  }
+
+  .login-right {
+    min-height: 100vh;
+    padding: 25px;
+  }
+
+  .login-card {
+    max-width: 450px;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #182542;
+    font-size: 24px;
+    font-weight: 750;
+    margin-bottom: 35px;
+  }
+
+  .mobile-brand svg {
+    color: #4361ee;
+  }
+
+  .right-footer {
+    position: static;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .login-heading h2 {
+    font-size: 23px;
+  }
+}
+
+/* ==========================================
+   OFFICEIQ - PREMIUM PURPLE DESIGN SYSTEM
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #7041b5;
+    --primary-dark: #43216f;
+    --primary-light: #a77be8;
+    --lavender: #f1eaff;
+    --background: #f5f1fb;
+    --surface: #ffffff;
+    --text: #29213a;
+    --muted: #817991;
+    --border: #ebe4f4;
+    --success: #159b70;
+    --danger: #df5267;
+    --shadow: 0 8px 28px rgba(66, 34, 105, .09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 8% 8%, rgba(166, 126, 225, .18), transparent 27%),
+        radial-gradient(circle at 95% 90%, rgba(112, 65, 181, .13), transparent 30%),
+        linear-gradient(135deg, #f8f5ff, #f0eafa);
+}
+
+#root {
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    color: #302044;
+    letter-spacing: -.35px;
+}
+
+h1 {
+    font-size: 29px;
+    font-weight: 700;
+}
+
+p {
+    line-height: 1.65;
+}
+
+/* Sidebar */
+
+.sidebar,
+.app-sidebar,
+aside {
+    background: linear-gradient(175deg, #382052 0%, #512b7d 55%, #7041a2 100%);
+    color: white;
+    box-shadow: 8px 0 30px rgba(45, 23, 74, .13);
+}
+
+.sidebar a,
+.app-sidebar a,
+aside nav a {
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+    border-radius: 11px;
+    transition: .25s ease;
+}
+
+.sidebar a:hover,
+.app-sidebar a:hover,
+aside nav a:hover {
+    background: rgba(255,255,255,.14);
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar a.active,
+.app-sidebar a.active,
+aside nav a.active {
+    color: #fff;
+    background: linear-gradient(100deg, #9668d2, #7950b6);
+    box-shadow: 0 5px 18px rgba(20, 8, 40, .2);
+}
+
+/* Main page backgrounds */
+
+main,
+.main-content,
+.app-main,
+.content-area,
+.page-content {
+    background: transparent;
+}
+
+/* Cards and panels */
+
+.card,
+.dashboard-card,
+.stat-card,
+.panel,
+.content-card,
+.project-panel,
+.employee-card {
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(230,220,243,.9);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover,
+.dashboard-card:hover,
+.stat-card:hover,
+.employee-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 32px rgba(66,34,105,.13);
+}
+
+/* Buttons */
+
+button,
+.btn {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    transition: all .22s ease;
+}
+
+button:not(:disabled):hover,
+.btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(87,48,139,.2);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+button[type="submit"],
+.primary-btn,
+.btn-primary {
+    background: linear-gradient(115deg, #7041b5, #9567d1);
+    color: white;
+    border: none;
+    border-radius: 9px;
+}
+
+/* Form fields */
+
+input,
+select,
+textarea {
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid #e2d9ed;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    transition: border .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #9567d1;
+    box-shadow: 0 0 0 3px rgba(149,103,209,.13);
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(66,34,105,.05);
+}
+
+thead {
+    background: linear-gradient(100deg, #4b286f, #7041a5);
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #f0ebf5;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8f4ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Badges and status */
+
+.badge,
+.status-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #f0e8fc;
+    color: #7041a5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Projects page */
+
+.projects-page {
+    background: transparent;
+}
+
+.projects-heading {
+    padding: 23px;
+    border-radius: 17px;
+    background: linear-gradient(115deg, #432365, #8050bd);
+    color: white;
+    box-shadow: 0 10px 28px rgba(66,34,105,.2);
+}
+
+.projects-heading h1,
+.projects-heading p {
+    color: white;
+}
+
+.projects-heading p {
+    opacity: .8;
+}
+
+.project-panel {
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.project-task-card {
+    border-radius: 13px;
+    transition: .2s ease;
+}
+
+.project-task-card:hover {
+    border-color: #b99cde;
+    box-shadow: 0 7px 20px rgba(66,34,105,.08);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1eafa;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a88bc9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7041b5;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 23px;
+    }
+
+    .projects-page {
+        padding: 14px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+
+/* ==========================================
+   OFFICEIQ - GLOBAL ALL-PAGES PURPLE THEME
+   ========================================== */
+
+.app-layout {
+    --iq-primary: #7041ad;
+    --iq-dark: #422260;
+    --iq-light: #eee4fb;
+    --iq-border: #ddcbed;
+    --iq-text: #352448;
+}
+
+/* Common cards and content panels */
+
+.app-page-content .card,
+.app-page-content .stat-card,
+.app-page-content .dashboard-card,
+.app-page-content .panel,
+.app-page-content .content-card,
+.app-page-content .task-form-card,
+.app-page-content .task-list-section,
+.app-page-content .task-card,
+.app-page-content .project-panel,
+.app-page-content .project-task-card,
+.app-page-content .employee-card,
+.app-page-content [class*="stat-card"],
+.app-page-content [class*="summary-card"],
+.app-page-content [class*="info-card"],
+.app-page-content [class*="content-panel"] {
+    background: linear-gradient(140deg, #f5efff, #e9def8) !important;
+    border: 1px solid #ddcbed !important;
+    border-radius: 16px;
+    box-shadow: 0 7px 22px rgba(68,35,105,.09);
+}
+
+/* Common page headings */
+
+.app-page-content h1,
+.app-page-content h2,
+.app-page-content h3 {
+    color: #452766;
+}
+
+/* Forms across modules */
+
+.app-page-content input,
+.app-page-content select,
+.app-page-content textarea {
+    border: 1px solid #d7c5e9;
+    border-radius: 9px;
+    background: #faf8ff;
+    color: #352448;
+    padding: 11px 13px;
+    max-width: 100%;
+}
+
+.app-page-content input:focus,
+.app-page-content select:focus,
+.app-page-content textarea:focus {
+    outline: none;
+    border-color: #9062c2;
+    box-shadow: 0 0 0 3px rgba(144,98,194,.15);
+}
+
+/* Buttons across modules */
+
+.app-page-content button,
+.app-page-content .btn {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all .22s ease;
+}
+
+.app-page-content button:not(:disabled):hover {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(75,37,120,.16);
+}
+
+/* Tables */
+
+.app-page-content table {
+    border-radius: 13px;
+    overflow: hidden;
+    background: #f6f1fd;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.app-page-content thead {
+    background: linear-gradient(100deg, #49276c, #7950aa);
+    color: white;
+}
+
+.app-page-content thead th {
+    color: white;
+    padding: 14px;
+}
+
+.app-page-content tbody tr:nth-child(even) {
+    background: #eee5f8;
+}
+
+.app-page-content tbody tr:hover {
+    background: #e4d5f5;
+}
+
+/* Common alerts */
+
+.app-page-content .error-message,
+.app-page-content .alert-error {
+    background: #ffedf0;
+    border: 1px solid #f2c4ce;
+    color: #a32c46;
+    border-radius: 10px;
+}
+
+.app-page-content .success-message,
+.app-page-content .alert-success {
+    background: #e6f7ed;
+    border: 1px solid #bce8cd;
+    color: #207449;
+    border-radius: 10px;
+}
+
+/* Consistent spacing */
+
+.app-page-content img {
+    max-width: 100%;
+}
+
+.app-page-content > * {
+    max-width: 100%;
+}
+
+
+.brand-icon img,
+.mobile-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mobile-brand img {
+    width: 38px;
+    height: 38px;
+}
+
+/* ==========================================
+   OFFICEIQ - PROFESSIONAL NAVY & WHITE THEME
+   ========================================== */
+
+:root {
+  --primary: #142d50;
+  --primary-dark: #0b1e38;
+  --primary-light: #eaf1fa;
+  --accent: #3478c7;
+  --background: #f4f7fb;
+  --surface: #ffffff;
+  --text: #1d2939;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --success: #15966a;
+  --danger: #dc4545;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background) !important;
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.app-sidebar {
+  background: var(--primary-dark) !important;
+  color: white !important;
+  border-right: none !important;
+  box-shadow: 4px 0 20px rgba(11, 30, 56, 0.08);
+}
+
+.app-brand {
+  color: white !important;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.app-brand-icon {
+  background: white !important;
+  color: var(--primary) !important;
+  border-radius: 12px !important;
+}
+
+.app-nav-link {
+  color: #c5d1e2 !important;
+  border-radius: 9px !important;
+  margin: 4px 10px !important;
+  transition: all 0.2s ease;
+}
+
+.app-nav-link:hover {
+  background: rgba(255,255,255,0.12) !important;
+  color: white !important;
+  transform: translateX(3px);
+}
+
+.app-nav-link.active {
+  background: #ffffff !important;
+  color: var(--primary-dark) !important;
+  font-weight: 700 !important;
+}
+
+/* TOPBAR */
+
+.app-topbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 2px 10px rgba(15, 35, 60, 0.04) !important;
+}
+
+/* PAGE BACKGROUND */
+
+.app-page-content {
+  background: var(--background) !important;
+}
+
+.app-page-heading {
+  color: var(--primary-dark) !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.4px;
+}
+
+/* CARDS */
+
+.app-page-content .card,
+.app-page-content .stat-card,
+.app-page-content .dashboard-card,
+.app-page-content .task-card,
+.app-page-content .task-form-card,
+.app-page-content .task-list-section,
+.app-page-content .project-card,
+.app-page-content .employee-card,
+.app-page-content .leave-card,
+.app-page-content .attendance-card {
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 16px rgba(15, 35, 60, 0.045) !important;
+}
+
+/* HEADINGS */
+
+.app-page-content h1,
+.app-page-content h2,
+.app-page-content h3,
+.app-page-content h4 {
+  color: var(--primary-dark);
+}
+
+/* BUTTONS */
+
+button,
+.btn,
+.primary-btn {
+  transition: all 0.2s ease;
+}
+
+.app-page-content button,
+.app-page-content .btn,
+.app-page-content .primary-btn {
+  border-radius: 9px;
+}
+
+.app-page-content button:hover,
+.app-page-content .btn:hover {
+  transform: translateY(-1px);
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+  border: 1px solid #d5deea !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  color: var(--text) !important;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(52,120,199,0.12) !important;
+}
+
+/* TABLES */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background: #edf2f8 !important;
+}
+
+th {
+  color: var(--primary-dark) !important;
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+  background: #f5f8fc !important;
+}
+
+/* STATUS LABELS */
+
+.badge,
+.status-badge {
+  border-radius: 20px !important;
+  padding: 5px 11px !important;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* LOGIN LOGO */
+
+.brand-icon img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.mobile-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bdc9d8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f4f8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .app-page-content {
+    padding: 15px !important;
+  }
+
+  .app-page-heading {
+    font-size: 22px !important;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+
+/* SOFT WHITE SIDEBAR THEME */
+
+.app-sidebar {
+    background: #ffffff !important;
+    color: #24364b !important;
+    border-right: 1px solid #e8edf3 !important;
+    box-shadow: 2px 0 15px rgba(30, 50, 80, 0.04) !important;
+}
+
+.app-brand {
+    color: #18385f !important;
+    border-bottom: 1px solid #edf0f5 !important;
+}
+
+.app-nav-link {
+    color: #52647a !important;
+    background: transparent !important;
+}
+
+.app-nav-link:hover {
+    background: #edf4fc !important;
+    color: #245b96 !important;
+}
+
+.app-nav-link.active {
+    background: #e8f1fc !important;
+    color: #174a80 !important;
+    font-weight: 700 !important;
+}
+
+.app-brand-icon {
+    background: #edf4fc !important;
+    color: #245b96 !important;
+}
+
+.app-nav-link svg {
+    color: inherit !important;
+}
+
+/* =================================
+   OFFICEIQ LOGIN - PREMIUM PURPLE
+   ================================= */
+
+.login-left {
+    background: linear-gradient(
+        135deg,
+        #291746 0%,
+        #49306f 55%,
+        #7253a0 100%
+    ) !important;
+    color: #ffffff !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-left::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    top: -120px;
+    right: -100px;
+}
+
+.login-left::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    bottom: -120px;
+    left: -100px;
+}
+
+.login-left > * {
+    position: relative;
+    z-index: 1;
+}
+
+.login-right {
+    background: linear-gradient(
+        145deg,
+        #f4effb,
+        #eee8f7,
+        #f8f5fc
+    ) !important;
+}
+
+.login-card {
+    background: rgba(255,255,255,0.96) !important;
+    border: 1px solid #e9e0f3 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 18px 55px rgba(55,30,85,0.12) !important;
+    padding: 45px !important;
+}
+
+.login-heading h2 {
+    color: #302047 !important;
+}
+
+.login-heading .small-label {
+    color: #8058a9 !important;
+}
+
+.login-card label {
+    color: #49375e !important;
+}
+
+.login-card input {
+    background: #ffffff !important;
+}
+
+.login-card button[type="submit"] {
+    background: linear-gradient(100deg,#563477,#8054a8) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: 0 5px 15px rgba(86,52,119,0.18);
+}
+
+.login-card button[type="submit"]:hover {
+    background: linear-gradient(100deg,#43245f,#69408e) !important;
+    transform: translateY(-2px);
+}
+
+.login-left .brand {
+    color: #ffffff !important;
+}
+
+.login-left .brand-highlight {
+    color: #d9c3f6 !important;
+}
+
+.brand-icon {
+    background: rgba(255,255,255,0.14) !important;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px !important;
+}
+
+.brand-icon img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .login-right {
+        background: linear-gradient(145deg,#eee8f7,#f8f5fc) !important;
+    }
+
+    .login-card {
+        padding: 32px 25px !important;
+    }
+}
+
+
+/* =====================================
+   OFFICEIQ - PREMIUM WHITE UI
+   Common design for ALL modules and roles
+===================================== */
+
+:root {
+  --office-purple: #7043a1;
+  --office-purple-dark: #4b286e;
+  --office-bg: #f7f6fa;
+  --office-border: #ece7f2;
+  --office-text: #30263d;
+  --office-muted: #82778e;
+}
+
+/* Main workspace */
+main,
+.page-content,
+.content-area,
+.dashboard-content {
+  background: var(--office-bg);
+  color: var(--office-text);
+}
+
+/* White cards and panels */
+main .card,
+main .stat-card,
+main .dashboard-card,
+main .panel,
+main .content-card,
+main .form-card,
+.page-content .card,
+.page-content .panel,
+.content-area .card,
+.content-area .panel {
+  background: #fff !important;
+  border: 1px solid var(--office-border) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 4px 18px rgba(65, 43, 85, 0.055) !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+main .card:hover,
+main .stat-card:hover,
+main .dashboard-card:hover {
+  box-shadow: 0 8px 24px rgba(65, 43, 85, 0.10) !important;
+}
+
+/* Headings */
+main h1, main h2, main h3,
+.page-content h1, .page-content h2, .page-content h3 {
+  color: var(--office-text);
+  font-weight: 700;
+}
+
+/* Forms */
+main input,
+main select,
+main textarea,
+.page-content input,
+.page-content select,
+.page-content textarea {
+  background: #fff !important;
+  border: 1px solid #e5deed !important;
+  border-radius: 9px !important;
+  color: var(--office-text) !important;
+  padding: 10px 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus,
+.page-content input:focus,
+.page-content select:focus,
+.page-content textarea:focus {
+  outline: none !important;
+  border-color: var(--office-purple) !important;
+  box-shadow: 0 0 0 3px rgba(112, 67, 161, .12) !important;
+}
+
+/* Buttons */
+main button,
+.page-content button,
+.content-area button {
+  border-radius: 9px;
+  transition: all .2s ease;
+}
+
+main button:hover,
+.page-content button:hover,
+.content-area button:hover {
+  transform: translateY(-1px);
+}
+
+/* Tables */
+main table,
+.page-content table,
+.content-area table {
+  width: 100%;
+  background: #fff;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+main th,
+.page-content th,
+.content-area th {
+  background: #f3eef8 !important;
+  color: #51366d !important;
+  font-weight: 700;
+  padding: 13px 15px;
+}
+
+main td,
+.page-content td,
+.content-area td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #f0ecf4;
+  color: #51485b;
+}
+
+main tr:hover td,
+.page-content tr:hover td {
+  background: #faf8fc;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  main .card,
+  main .panel,
+  main .content-card {
+    border-radius: 12px !important;
+  }
+}
+
+/* ==========================================
+   OFFICEIQ PREMIUM PURPLE-LAVENDER THEME
+   Dashboard and all role-based modules
+========================================== */
+
+:root {
+  --oi-primary: #7545a5;
+  --oi-dark: #4c286e;
+  --oi-lavender: #eee5f7;
+  --oi-bg: #f3eff8;
+  --oi-text: #332442;
+  --oi-border: #e6dced;
+}
+
+/* Soft lavender workspace */
+main,
+.page-content,
+.content-area,
+.dashboard-content {
+  background: linear-gradient(145deg, #f4eff9, #f8f6fb) !important;
+  color: var(--oi-text);
+}
+
+/* Attractive white cards with purple detailing */
+main .card,
+main .stat-card,
+main .dashboard-card,
+main .panel,
+main .content-card,
+main .form-card,
+.page-content .card,
+.page-content .panel,
+.content-area .card,
+.content-area .panel {
+  background: linear-gradient(145deg, #ffffff, #fcfaff) !important;
+  border: 1px solid var(--oi-border) !important;
+  border-top: 3px solid #b18bd2 !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 18px rgba(75, 40, 110, .07) !important;
+  transition: all .25s ease;
+}
+
+main .card:hover,
+main .stat-card:hover,
+main .dashboard-card:hover,
+.page-content .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(75, 40, 110, .13) !important;
+}
+
+/* Headings */
+main h1, main h2, main h3,
+.page-content h1, .page-content h2, .page-content h3 {
+  color: var(--oi-dark);
+  font-weight: 700;
+}
+
+/* Stat cards - subtle colour variations */
+main .stat-card:nth-child(4n+1) {
+  border-top-color: #8960b5 !important;
+}
+main .stat-card:nth-child(4n+2) {
+  border-top-color: #54a69a !important;
+}
+main .stat-card:nth-child(4n+3) {
+  border-top-color: #e3a34d !important;
+}
+main .stat-card:nth-child(4n+4) {
+  border-top-color: #6d91d2 !important;
+}
+
+/* Buttons */
+main button,
+.page-content button,
+.content-area button {
+  border-radius: 9px;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+
+main button:hover,
+.page-content button:hover,
+.content-area button:hover {
+  filter: brightness(.96);
+  transform: translateY(-1px);
+}
+
+/* Inputs and forms */
+main input,
+main select,
+main textarea,
+.page-content input,
+.page-content select,
+.page-content textarea {
+  background: #fff !important;
+  border: 1px solid #ded2e9 !important;
+  border-radius: 9px !important;
+  color: var(--oi-text) !important;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus,
+.page-content input:focus,
+.page-content select:focus,
+.page-content textarea:focus {
+  outline: none !important;
+  border-color: var(--oi-primary) !important;
+  box-shadow: 0 0 0 3px rgba(117, 69, 165, .12) !important;
+}
+
+/* Tables */
+main table,
+.page-content table,
+.content-area table {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+main th,
+.page-content th,
+.content-area th {
+  background: #eee5f7 !important;
+  color: #50316e !important;
+  font-weight: 700;
+}
+
+main td,
+.page-content td,
+.content-area td {
+  border-bottom: 1px solid #eee8f3;
+}
+
+main tbody tr:hover,
+.page-content tbody tr:hover {
+  background: #f8f3fc !important;
+}
+
+/* Scrollbars */
+main::-webkit-scrollbar {
+  width: 7px;
+}
+main::-webkit-scrollbar-thumb {
+  background: #c5addb;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  main .card,
+  main .panel,
+  main .content-card {
+    border-radius: 12px !important;
+  }
+}
+
+/* =========================================
+   OFFICEIQ FINAL COLOUR BALANCE
+========================================= */
+
+/* OTHER MODULES: soft lavender workspace */
+main,
+.page-content,
+.content-area,
+.dashboard-content {
+  background: linear-gradient(135deg, #eae2f2, #f0eaf5) !important;
+  color: #332442 !important;
+}
+
+/* Reduce pure white cards */
+main .card,
+main .stat-card,
+main .dashboard-card,
+main .panel,
+main .content-card,
+main .form-card,
+.page-content .card,
+.page-content .panel,
+.content-area .card,
+.content-area .panel {
+  background: linear-gradient(145deg, #f5eff9, #eee6f5) !important;
+  border: 1px solid #dfd0ec !important;
+  border-top: 3px solid #9b70bf !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 16px rgba(75, 40, 110, .08) !important;
+}
+
+/* Tables should not look like large white blocks */
+main table,
+.page-content table,
+.content-area table {
+  background: #f5eff9 !important;
+}
+
+main th,
+.page-content th,
+.content-area th {
+  background: #dfd0ed !important;
+  color: #492967 !important;
+}
+
+main td,
+.page-content td,
+.content-area td {
+  background: #f5eff9 !important;
+  border-bottom: 1px solid #e5d9ed !important;
+  color: #42334f !important;
+}
+
+main tbody tr:hover td,
+.page-content tbody tr:hover td {
+  background: #e9def2 !important;
+}
+
+/* Inputs: soft tinted instead of bright white */
+main input,
+main select,
+main textarea,
+.page-content input,
+.page-content select,
+.page-content textarea {
+  background: #f8f4fb !important;
+  border: 1px solid #d9c9e7 !important;
+}
+
+/* =========================================
+   DASHBOARD: DISTINCT DEEP LAVENDER THEME
+   Active Dashboard navigation link
+========================================= */
+
+body:has(a[href="/dashboard"][aria-current="page"]) main,
+body:has(a[href="/dashboard"].active) main,
+body:has(a[href="/dashboard"][aria-current="page"]) .page-content,
+body:has(a[href="/dashboard"].active) .page-content,
+body:has(a[href="/dashboard"][aria-current="page"]) .content-area,
+body:has(a[href="/dashboard"].active) .content-area {
+  background: linear-gradient(135deg, #d9c8e9, #e5d8f0 50%, #d5c2e6) !important;
+}
+
+/* Dashboard cards get stronger purple shades */
+body:has(a[href="/dashboard"][aria-current="page"]) main .card,
+body:has(a[href="/dashboard"].active) main .card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .stat-card,
+body:has(a[href="/dashboard"].active) main .stat-card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .dashboard-card,
+body:has(a[href="/dashboard"].active) main .dashboard-card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .panel,
+body:has(a[href="/dashboard"].active) main .panel {
+  background: linear-gradient(145deg, #eee4f6, #e2d3ef) !important;
+  border: 1px solid #cbb4df !important;
+  border-top: 3px solid #8052aa !important;
+  box-shadow: 0 6px 20px rgba(68, 35, 99, .12) !important;
+}
+
+/* Dashboard headings */
+body:has(a[href="/dashboard"][aria-current="page"]) main h1,
+body:has(a[href="/dashboard"][aria-current="page"]) main h2,
+body:has(a[href="/dashboard"][aria-current="page"]) main h3 {
+  color: #40205f !important;
+}
+
+/* Dashboard table */
+body:has(a[href="/dashboard"][aria-current="page"]) main th {
+  background: #cdb8e0 !important;
+}
+
+body:has(a[href="/dashboard"][aria-current="page"]) main td {
+  background: #eee4f6 !important;
+}
+
+/* Keep login page styling and purple sidebar unchanged */
+
+
+/* ==========================================
+   OFFICEIQ - FINAL PURPLE COLOUR SYSTEM
+   No blue accents
+========================================== */
+
+:root {
+  --oi-primary: #754477;
+  --oi-dark: #49264f;
+  --oi-accent: #a66d9a;
+  --oi-background: #eee5eb;
+  --oi-card: #f4ebf1;
+  --oi-border: #dfcadc;
+  --oi-text: #392b3d;
+}
+
+/* OTHER MODULES - WARM LAVENDER */
+main,
+.page-content,
+.content-area,
+.dashboard-content {
+  background: linear-gradient(135deg, #eee5eb, #e9e0e9) !important;
+  color: var(--oi-text) !important;
+}
+
+main .card,
+main .stat-card,
+main .dashboard-card,
+main .panel,
+main .content-card,
+main .form-card,
+.page-content .card,
+.page-content .panel,
+.content-area .card,
+.content-area .panel {
+  background: linear-gradient(145deg, #f5edf2, #ece2ed) !important;
+  border: 1px solid var(--oi-border) !important;
+  border-top: 3px solid #a77ba5 !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 16px rgba(73, 38, 79, .08) !important;
+}
+
+main h1, main h2, main h3,
+.page-content h1, .page-content h2, .page-content h3 {
+  color: #49264f !important;
+}
+
+/* PRIMARY BUTTONS */
+main button[type="submit"],
+main .btn-primary,
+main .primary-btn,
+.page-content .btn-primary,
+.page-content .primary-btn {
+  background: linear-gradient(110deg, #654071, #93618e) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 9px !important;
+}
+
+/* Forms */
+main input,
+main select,
+main textarea,
+.page-content input,
+.page-content select,
+.page-content textarea {
+  background: #f7f0f5 !important;
+  border: 1px solid #d9c6d9 !important;
+  color: #392b3d !important;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+  border-color: #93618e !important;
+  box-shadow: 0 0 0 3px rgba(147, 97, 142, .14) !important;
+}
+
+/* Tables */
+main th,
+.page-content th,
+.content-area th {
+  background: #ddc9dc !important;
+  color: #49264f !important;
+}
+
+main td,
+.page-content td,
+.content-area td {
+  background: #f2e9f0 !important;
+  color: #49394d !important;
+  border-bottom: 1px solid #e3d4e2 !important;
+}
+
+main tbody tr:hover td {
+  background: #e9dce9 !important;
+}
+
+/* REMOVE COMMON BLUE UTILITY CLASSES */
+[class*="text-blue"],
+[class*="bg-blue"],
+[class*="border-blue"],
+[class*="ring-blue"] {
+  color: #754477 !important;
+  border-color: #c6a6c7 !important;
+  background-color: #eaddea !important;
+}
+
+[class*="from-blue"],
+[class*="to-blue"] {
+  background-image: linear-gradient(120deg, #654071, #a66d9a) !important;
+}
+
+/* Replace common blue inline colours */
+[style*="#3b82f6"],
+[style*="#2563eb"],
+[style*="#0d6efd"],
+[style*="#007bff"],
+[style*="dodgerblue"] {
+  color: #754477 !important;
+  background-color: #eaddea !important;
+  border-color: #c6a6c7 !important;
+}
+
+/* Links and information accents */
+main a,
+.page-content a {
+  color: #754477;
+}
+
+main a:hover,
+.page-content a:hover {
+  color: #49264f;
+}
+
+/* ==========================================
+   DASHBOARD - DISTINCT PLUM & ROSE THEME
+========================================== */
+
+body:has(a[href="/dashboard"].active) main,
+body:has(a[href="/dashboard"][aria-current="page"]) main,
+body:has(a[href="/dashboard"].active) .page-content,
+body:has(a[href="/dashboard"][aria-current="page"]) .page-content,
+body:has(a[href="/dashboard"].active) .content-area,
+body:has(a[href="/dashboard"][aria-current="page"]) .content-area {
+  background: linear-gradient(135deg, #d9bfd1, #e7ccdc 50%, #d8bfdc) !important;
+}
+
+body:has(a[href="/dashboard"].active) main .card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .card,
+body:has(a[href="/dashboard"].active) main .stat-card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .stat-card,
+body:has(a[href="/dashboard"].active) main .dashboard-card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .dashboard-card,
+body:has(a[href="/dashboard"].active) main .panel,
+body:has(a[href="/dashboard"][aria-current="page"]) main .panel {
+  background: linear-gradient(145deg, #e8d3e3, #d9bfd5) !important;
+  border: 1px solid #c9a7c7 !important;
+  border-top: 4px solid #85518a !important;
+  box-shadow: 0 7px 20px rgba(73, 38, 79, .13) !important;
+}
+
+body:has(a[href="/dashboard"].active) main h1,
+body:has(a[href="/dashboard"].active) main h2,
+body:has(a[href="/dashboard"].active) main h3,
+body:has(a[href="/dashboard"][aria-current="page"]) main h1,
+body:has(a[href="/dashboard"][aria-current="page"]) main h2,
+body:has(a[href="/dashboard"][aria-current="page"]) main h3 {
+  color: #49264f !important;
+}
+
+body:has(a[href="/dashboard"].active) main th,
+body:has(a[href="/dashboard"][aria-current="page"]) main th {
+  background: #cbaaca !important;
+  color: #49264f !important;
+}
+
+body:has(a[href="/dashboard"].active) main td,
+body:has(a[href="/dashboard"][aria-current="page"]) main td {
+  background: #e9d8e6 !important;
+}
+
+/* Keep the login page coordinated */
+.login-left {
+  background: linear-gradient(135deg, #382044, #684477, #93618e) !important;
+}
+
+.login-right {
+  background: #eee5eb !important;
+}
+
+/* =========================================
+   OFFICEIQ - REMOVE BLUE COLOURS COMPLETELY
+========================================= */
+
+:root {
+  --oi-plum: #68416f;
+  --oi-purple: #805486;
+  --oi-rose: #a46f94;
+  --oi-lavender: #eee3ed;
+  --oi-soft: #f2e9f0;
+  --oi-dark: #422b49;
+}
+
+/* Replace blue icons throughout the application */
+main svg,
+aside svg,
+.app-sidebar svg,
+.sidebar svg {
+  color: var(--oi-purple);
+}
+
+/* Remove blue icon backgrounds */
+main [class*="icon"],
+aside [class*="icon"],
+.app-sidebar [class*="icon"] {
+  border-color: #ddc7dd !important;
+}
+
+/* Replace blue navigation selection */
+aside a.active,
+aside a[aria-current="page"],
+nav a.active,
+nav a[aria-current="page"],
+.app-sidebar .active,
+.sidebar .active,
+.nav-link.active {
+  background: #e7d5e8 !important;
+  color: #58345f !important;
+  border-color: #d6bad9 !important;
+}
+
+/* Replace blue links */
+main a,
+.page-content a,
+.content-area a {
+  color: #805486 !important;
+}
+
+/* Replace blue primary buttons */
+main button[type="submit"],
+main button[class*="primary"],
+main button[class*="check"],
+main .btn-primary,
+main .primary-btn,
+main .primary-button,
+main .check-in-btn,
+main .checkin-btn {
+  background: linear-gradient(110deg, #68416f, #98658e) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* Replace blue backgrounds used by common components */
+[class*="bg-blue"],
+[class*="text-blue"],
+[class*="border-blue"],
+[class*="ring-blue"] {
+  background-color: #eaddea !important;
+  color: #68416f !important;
+  border-color: #c9a9cd !important;
+}
+
+/* =========================================
+   DASHBOARD - DISTINCT DUSTY ROSE & PLUM
+========================================= */
+
+/* Dashboard workspace */
+body:has(a[href="/dashboard"].active) main,
+body:has(a[href="/dashboard"][aria-current="page"]) main,
+body:has(.nav-link.active[href="/dashboard"]) main,
+.dashboard-page,
+.dashboard-container,
+.dashboard-content {
+  background: linear-gradient(
+    135deg,
+    #ddc8d9,
+    #ead8e5,
+    #d9c5dc
+  ) !important;
+}
+
+/* Greeting banner - replace blue gradient */
+.dashboard-page [class*="banner"],
+.dashboard-page [class*="welcome"],
+.dashboard-container [class*="banner"],
+.dashboard-container [class*="welcome"],
+body:has(a[href="/dashboard"].active) main [class*="banner"],
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="banner"],
+body:has(a[href="/dashboard"].active) main [class*="welcome"],
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="welcome"] {
+  background: linear-gradient(
+    115deg,
+    #503354,
+    #754b78,
+    #a16f96
+  ) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.dashboard-page [class*="banner"] *,
+.dashboard-page [class*="welcome"] *,
+body:has(a[href="/dashboard"].active) main [class*="banner"] *,
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="banner"] * {
+  color: #fff !important;
+}
+
+/* Dashboard statistic cards */
+body:has(a[href="/dashboard"].active) main .stat-card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .stat-card,
+body:has(a[href="/dashboard"].active) main .card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .card,
+.dashboard-page .card,
+.dashboard-page .stat-card {
+  background: linear-gradient(145deg, #ead8e6, #dbc5da) !important;
+  border: 1px solid #c9a9c9 !important;
+  border-top: 4px solid #805486 !important;
+  box-shadow: 0 7px 20px rgba(75, 44, 79, .12) !important;
+}
+
+/* Dashboard attendance and task panels */
+body:has(a[href="/dashboard"].active) main .panel,
+body:has(a[href="/dashboard"][aria-current="page"]) main .panel,
+.dashboard-page .panel {
+  background: linear-gradient(145deg, #eee1ec, #e5d5e6) !important;
+  border: 1px solid #d3bad3 !important;
+}
+
+/* Dashboard check-in button */
+.dashboard-page button,
+body:has(a[href="/dashboard"].active) main button[type="submit"],
+body:has(a[href="/dashboard"][aria-current="page"]) main button[type="submit"] {
+  background: linear-gradient(110deg, #68416f, #98658e) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* Dashboard icon backgrounds */
+.dashboard-page [class*="icon"],
+body:has(a[href="/dashboard"].active) main [class*="icon"],
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="icon"] {
+  border-color: #d0b5d1 !important;
+}
+
+/* Dashboard headings */
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3 {
+  color: #492c51 !important;
+}
+
+/* Keep login page unchanged */
+
+/* ===== OFFICEIQ DASHBOARD DISTINCT THEME ===== */
+
+body:has(a[href="/dashboard"][aria-current="page"]) main,
+body:has(a[href="/dashboard"].active) main {
+    background: linear-gradient(135deg, #f4e8df, #f0dfdf, #ead9e8) !important;
+}
+
+/* Dashboard content panels */
+body:has(a[href="/dashboard"][aria-current="page"]) main .card,
+body:has(a[href="/dashboard"].active) main .card,
+body:has(a[href="/dashboard"][aria-current="page"]) main .panel,
+body:has(a[href="/dashboard"].active) main .panel,
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="stat"],
+body:has(a[href="/dashboard"].active) main [class*="stat"] {
+    background: linear-gradient(145deg, #f3e2e6, #ead9e8) !important;
+    border: 1px solid #d9bdcf !important;
+    border-top: 3px solid #9b638d !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 18px rgba(89, 48, 79, .10) !important;
+}
+
+/* Dashboard welcome banner */
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="banner"],
+body:has(a[href="/dashboard"].active) main [class*="banner"],
+body:has(a[href="/dashboard"][aria-current="page"]) main [class*="welcome"],
+body:has(a[href="/dashboard"].active) main [class*="welcome"] {
+    background: linear-gradient(120deg, #503354, #754b78, #a16f96) !important;
+    color: white !important;
+}
+
+/* Dashboard buttons */
+body:has(a[href="/dashboard"][aria-current="page"]) main button,
+body:has(a[href="/dashboard"].active) main button {
+    background: linear-gradient(110deg, #68416f, #98658e) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* Dashboard icons */
+body:has(a[href="/dashboard"][aria-current="page"]) main svg,
+body:has(a[href="/dashboard"].active) main svg {
+    color: #85527c !important;
+}
+
+/* Dashboard headings and text */
+body:has(a[href="/dashboard"][aria-current="page"]) main h1,
+body:has(a[href="/dashboard"][aria-current="page"]) main h2,
+body:has(a[href="/dashboard"][aria-current="page"]) main h3,
+body:has(a[href="/dashboard"].active) main h1,
+body:has(a[href="/dashboard"].active) main h2,
+body:has(a[href="/dashboard"].active) main h3 {
+    color: #503354 !important;
+}
+
+/* Dashboard table headers */
+body:has(a[href="/dashboard"][aria-current="page"]) main th,
+body:has(a[href="/dashboard"].active) main th {
+    background: #ddc2d5 !important;
+    color: #503354 !important;
+}
+
+/* Dashboard active navigation */
+body:has(a[href="/dashboard"][aria-current="page"]) a[aria-current="page"],
+body:has(a[href="/dashboard"].active) a.active {
+    background: #e8d4e6 !important;
+    color: #503354 !important;
+}

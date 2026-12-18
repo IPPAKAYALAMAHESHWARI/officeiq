@@ -1,0 +1,63 @@
+.recruitment-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: linear-gradient(135deg,#faf7ff,#f4efff,#fff7fb);
+    color: #30234b;
+}
+.recruitment-heading {
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:25px;gap:15px;flex-wrap:wrap;
+}
+.recruitment-label {font-size:11px;font-weight:800;letter-spacing:2px;color:#9564c9}
+.recruitment-heading h1 {font-size:30px;margin:8px 0;color:#39215f}
+.recruitment-heading p {color:#80738f;margin:0}
+.recruitment-panel {
+    background:#fff;border:1px solid #eee4fa;border-radius:20px;
+    padding:25px;margin:22px 0;box-shadow:0 8px 30px #57327b0d;
+}
+.recruitment-panel h2 {
+    display:flex;align-items:center;gap:10px;color:#633c91;
+    font-size:20px;margin:0 0 22px;
+}
+.job-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.job-form input,.job-form textarea,.candidate-card input,.candidate-card textarea {
+    width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #e5d9f1;
+    border-radius:10px;background:#fdfbff;color:#392c4c;font:inherit;outline:none;
+}
+.job-form input:focus,.job-form textarea:focus,.candidate-card input:focus,.candidate-card textarea:focus {
+    border-color:#a879d4;box-shadow:0 0 0 3px #a879d420;
+}
+.job-form textarea,.candidate-card textarea {min-height:85px;resize:vertical}
+.full-width {grid-column:1/-1}
+.recruitment-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.recruitment-card,.candidate-card {
+    border:1px solid #eee3f7;border-radius:15px;padding:20px;
+    background:linear-gradient(145deg,#fff,#fcf8ff);margin:15px 0;
+}
+.recruitment-card h3,.candidate-card h3 {color:#633b91;margin:12px 0}
+.recruitment-card p,.candidate-card p {color:#72677f;line-height:1.6;overflow-wrap:anywhere}
+.candidate-card label {display:block;margin:13px 0 7px;color:#68478b;font-weight:600}
+.primary-btn,.secondary-btn,.danger-btn,.success-btn,.refresh-btn,.credential-box button {
+    border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.primary-btn {background:linear-gradient(100deg,#8150bd,#a66bd0);color:white}
+.secondary-btn {background:#f0e8fa;color:#68418e}
+.danger-btn {background:#fff0f2;color:#c34865}
+.success-btn {background:#e6f8ef;color:#21865a}
+.refresh-btn {background:white;color:#7447a4;border:1px solid #e8d9f6}
+.card-actions {display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.status-badge {display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.status-badge.published,.status-badge.applied {background:#e9f8ef;color:#258456}
+.status-badge.draft {background:#f2eafd;color:#8150ae}
+.status-badge.closed {background:#fff0f1;color:#c24c66}
+.recruitment-message {padding:14px 18px;border-radius:10px;background:#f0e9fc;color:#653c92;margin:15px 0}
+.credential-box {background:#effaf3;border:1px solid #c6ead3;padding:20px;border-radius:14px;color:#226b42}
+.convert-btn {margin:10px 0}
+@media(max-width:700px) {
+    .recruitment-page {padding:15px}
+    .recruitment-heading h1 {font-size:23px}
+    .job-form {grid-template-columns:1fr}
+    .full-width {grid-column:auto}
+    .recruitment-panel {padding:17px}
+}

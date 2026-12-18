@@ -1,0 +1,212 @@
+
+/* OFFICEIQ - CLEAN WHITE AND NAVY DESIGN */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+/* SIDEBAR */
+
+.app-sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #ffffff !important;
+    color: #26364b !important;
+    border-right: 1px solid #e8edf3 !important;
+    box-shadow: 2px 0 12px rgba(20, 40, 70, 0.04);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+/* BRAND */
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 20px;
+    color: #17365d !important;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.app-brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf4fc !important;
+    color: #245b96 !important;
+    border-radius: 11px;
+}
+
+/* NAVIGATION */
+
+.app-nav {
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.app-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    color: #5d6d81 !important;
+    background: transparent !important;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.app-nav-link:hover {
+    background: #f0f5fb !important;
+    color: #245b96 !important;
+}
+
+.app-nav-link.active {
+    background: #eaf2fc !important;
+    color: #174a80 !important;
+    font-weight: 700;
+}
+
+.app-nav-link svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* SIDEBAR FOOTER */
+
+.app-sidebar-footer {
+    margin-top: auto;
+    padding: 18px;
+    border-top: 1px solid #edf0f5;
+    color: #718096 !important;
+}
+
+/* MAIN CONTENT */
+
+.app-main,
+.app-content {
+    flex: 1;
+    min-width: 0;
+    background: #f5f7fb;
+}
+
+/* TOPBAR */
+
+.app-topbar {
+    min-height: 70px;
+    padding: 15px 25px;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e8edf3 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(20, 40, 70, 0.025);
+}
+
+/* PAGE CONTENT */
+
+.app-page-content {
+    padding: 26px;
+    background: #f5f7fb !important;
+    min-height: calc(100vh - 70px);
+}
+
+.app-page-heading {
+    color: #17365d !important;
+    font-weight: 750;
+}
+
+/* MOBILE */
+
+.sidebar-close {
+    background: transparent;
+    border: none;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -270px;
+        transition: left 0.3s ease;
+    }
+
+    .app-sidebar.sidebar-open {
+        left: 0;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 30, 50, 0.35);
+        z-index: 90;
+    }
+
+    .app-page-content {
+        padding: 15px;
+    }
+}
+
+
+/* OFFICEIQ SIDEBAR - ACTIVE MENU DESIGN */
+
+/* Normal menu items */
+.app-sidebar a,
+.app-sidebar .nav-link,
+.sidebar a {
+    background: transparent !important;
+    color: #55465f !important;
+    border-radius: 12px !important;
+    transition: all .25s ease !important;
+}
+
+/* Selected menu item - soft pink lavender */
+.app-sidebar a.active,
+.app-sidebar a[aria-current="page"],
+.app-sidebar .nav-link.active,
+.sidebar a.active,
+.sidebar a[aria-current="page"] {
+    background: linear-gradient(110deg, #ead5e8, #e4cce2) !important;
+    color: #503354 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 5px 15px rgba(100, 60, 100, .13) !important;
+    border-left: 4px solid #98658e !important;
+}
+
+/* Selected menu icon */
+.app-sidebar a.active svg,
+.app-sidebar a[aria-current="page"] svg,
+.app-sidebar .nav-link.active svg {
+    color: #68416f !important;
+}
+
+/* Hover on other menu items */
+.app-sidebar a:hover,
+.app-sidebar .nav-link:hover,
+.sidebar a:hover {
+    background: #f1e8f1 !important;
+    color: #68416f !important;
+}
+
+/* Remove blue focus colour */
+.app-sidebar a:focus,
+.app-sidebar button:focus {
+    outline-color: #98658e !important;
+}
