@@ -340,7 +340,7 @@ export default function Communication() {
                       {m.body && <p>{m.body}</p>}
                       {m.attachment_name && (
                         <a className="comm-attachment"
-                          href={`http://localhost:5000/api/communication/attachment/${m.id}`}
+                          href={`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/communication/attachment/${m.id}`}
                           target="_blank" rel="noreferrer">
                           <Paperclip size={15} /> {m.attachment_name}
                         </a>

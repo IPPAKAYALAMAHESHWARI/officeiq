@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { RefreshCw, ShieldCheck, CheckCircle, XCircle, Clock } from "lucide-react";
 
-const API = "http://localhost:5000/api/password-resets";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/password-resets`;
 
 function PasswordResetRequests() {
   const [requests, setRequests] = useState([]);

@@ -5,8 +5,9 @@ import {
   ShieldCheck, Users, Clock, KeyRound
 } from "lucide-react";
 
-const AUTH = "http://localhost:5000/api/auth";
-const RESET = "http://localhost:5000/api/password-resets";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const AUTH = `${API_URL}/api/auth`;
+const RESET = `${API_URL}/api/password-resets`;
 
 function Login() {
   const navigate = useNavigate();
